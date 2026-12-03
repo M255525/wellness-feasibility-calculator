@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>養生舒壓館經營評估試算・操作手冊</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Noto+Serif+TC:wght@900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#26302C;--sub:#69706A;--bg:#F3EDE4;--paper:#FFFCF7;--line:#E0D6C6;--main:#2F5048;--red:#C0453A;--accent:#B8693F}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans TC','Microsoft JhengHei',sans-serif;font-weight:500;font-size:17px;line-height:1.75}
+main{max-width:800px;margin:0 auto;padding:20px 16px 48px}
+h1,h2{font-family:'Noto Serif TC',serif;font-weight:900;line-height:1.35;color:var(--main)}
+h1{font-size:30px;margin:0 0 6px}
+h2{font-size:22px;margin:4px 0 8px}
+section{background:var(--paper);border-radius:14px;border:1.5px solid var(--line);padding:12px 18px 14px;margin-top:14px}
+a{color:var(--accent);font-weight:700}
+li{margin:5px 0}
+ol,ul{padding-left:1.3em}
+.red{color:var(--red);font-weight:900}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left}thead th{background:var(--main);color:#fff}.tw{overflow-x:auto}
+@media print{body{background:#fff}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<h1>養生舒壓館經營評估試算・操作手冊</h1>
+<p><a href="index.html">← 回到工具</a></p>
+
+<section>
+<h2>這是什麼</h2>
+<p>想開<b>腳底按摩、傳統整復、精油 SPA、臉部保養、頭皮養護、經絡養生館或伸展舒壓小團體課</b>，開店前最常見的問題是：「這個店面擺得下幾床？要請幾個師傅？一個月要做幾節才不賠錢？多久回本？」這個工具把整條推算鏈拆成可以拖拉的數字，調任何一個，損益、燈號和診斷都會馬上重算。</p>
+<p>跟餐飲店看「座位 × 翻桌」不一樣，這一行的生意有<b>兩個天花板</b>：床位一天只能排那麼多節（空間上限），師傅一個月也只做得完那麼多節（人力上限）。工具會把兩個都算出來，取比較小的當作真正能賣的量，並告訴你目前卡在哪一邊。</p>
+</section>
+
+<section>
+<h2>怎麼用</h2>
+<ol>
+<li><b>先點業態範例</b>：腳底按摩／傳統整復、精油芳療 SPA 會館、臉部保養／美容護膚、頭皮養護／洗髮舒壓、經絡養生館／艾灸調理、伸展舒壓小團體課。每一組都會一起換掉空間、定價、人力與成本的起始數字（數字是虛構的估計起點，不代表任何真實店家）。</li>
+<li><b>依序調五組變數</b>：🏠 空間與床位、💆 定價與預約率、🧑‍⚕️ 人力與抽成、🧴 耗材與營運費用、🔨 開辦投資。每個數字都可以拖滑桿或直接打字，下面有白話說明。</li>
+<li><b>看右邊的平面圖與結帳單</b>：平面圖會依坪數配置排出床位，床上的綠色高度就是實際使用率；下面三條長條是「預約端可賣」「師傅做得完」「實際成交」。結帳單逐項列出每月營收與成本，超出經驗值的項目會變紅。</li>
+<li><b>到「🩺 健檢診斷」</b>：八項燈號、損益兩平、每 100 元營收去了哪裡、師傅收入與開辦資金，以及自動產生的診斷與建議。</li>
+<li><b>到「📊 敏感度」</b>：看定價漲跌與使用率高低同時變動時，淨利會怎麼變，找出最怕哪一種情況。</li>
+<li><b>到「💾 方案比較」</b>：把不同店面、不同床數或不同薪資制度各存成一個方案，並排比較。</li>
+<li><b>留底</b>：按「📄 匯出 PDF」會產生一份整理好的報表（損益、燈號、診斷、全部假設），在列印視窗選「另存為 PDF」，每頁都有浮水印；也可以「📄 複製報告（Markdown）」貼到筆記。</li>
+</ol>
+<p class="red">老闆自己顧櫃檯或自己下場服務，也請算一份薪水進去（填在櫃檯／店長或正職師傅），不然帳面看起來有賺，其實是用自己的時間在補貼。</p>
+</section>
+
+<section>
+<h2>算法</h2>
+<ul>
+<li><b>床位數</b>＝總坪數 ×（1 − 櫃檯候客占比 − 後場占比）÷ 每床坪數，無條件捨去。</li>
+<li><b>每床每天可排節數</b>＝營業時數 × 60 ÷（服務時間＋換床整理時間），無條件捨去。</li>
+<li><b>預約端可賣節數</b>＝床位 × 每天節數 ×（平日使用率 × 平日天數＋假日使用率 × 假日天數）。</li>
+<li><b>師傅做得完的節數</b>＝（正職人數 × 排班時數＋計件師傅工時）× 可服務時數比例 × 60 ÷ 服務時間 × 一位服務人員同時服務人數。</li>
+<li><b>實際節數</b>＝上面兩者取小。</li>
+<li><b>實收單價</b>＝定價 ×（1 − 套票占比 × 套票折扣）；<b>服務營收</b>＝實際節數 × 實收單價；<b>產品加購</b>＝服務營收 × 加購占比。</li>
+<li><b>人事</b>＝正職底薪＋櫃檯薪水＋抽成（服務營收 × 抽成）＋勞健保勞退（以底薪加上正職分到的抽成計算；計件師傅視為承攬，不另計）。</li>
+<li><b>折舊</b>＝（總坪數 × 每坪裝潢＋床位 × 每床設備）÷ 攤提月數。</li>
+<li><b>淨利</b>＝營收 − 租金 − 人事 − 耗材 − 產品進貨 − 水電雜費 − 行銷平台 − 折舊。</li>
+<li><b>損益兩平節數</b>＝固定成本（租金＋底薪與其勞健保＋折舊）÷ 每節邊際貢獻（每節實收含加購 − 抽成、耗材、進貨、水電、平台等變動成本）。<b>兩平床位使用率</b>＝兩平節數 ÷ 床位全滿節數。</li>
+<li><b>回本月數</b>＝（裝潢＋設備＋開幕與其他開辦費）÷（每月淨利＋折舊）。押金會退回，不算在回本裡，但會算進「開辦總共要準備」。</li>
+</ul>
+</section>
+
+<section>
+<h2>燈號門檻（一般經驗值）</h2>
+<div class="tw"><table><thead><tr><th>指標</th><th>綠燈</th><th>黃燈</th><th>說明</th></tr></thead><tbody>
+<tr><td>租金占比</td><td>≤ 15%</td><td>≤ 20%</td><td>租金 ÷ 營收</td></tr>
+<tr><td>人事占比（含抽成）</td><td>≤ 50%</td><td>≤ 58%</td><td>這一行人事本來就高，重點是有沒有跟著業績走</td></tr>
+<tr><td>耗材占比</td><td>≤ 8%</td><td>≤ 12%</td><td>耗材洗滌 ÷ 服務營收</td></tr>
+<tr><td>行銷與平台抽成</td><td>≤ 8%</td><td>≤ 12%</td><td>團購券、預約平台、刷卡手續費</td></tr>
+<tr><td>實際床位使用率</td><td>≥ 45%</td><td>≥ 30%</td><td>實際節數 ÷ 床位全滿節數</td></tr>
+<tr><td>兩平床位使用率</td><td>≤ 45%</td><td>≤ 60%</td><td>越低越安全</td></tr>
+<tr><td>淨利率</td><td>≥ 10%</td><td>≥ 3%</td><td></td></tr>
+<tr><td>回本月數</td><td>≤ 24 個月</td><td>≤ 36 個月</td><td>超過裝潢折舊期就要小心</td></tr>
+</tbody></table></div>
+<p>斜線以外就是紅燈。<b>這是自訂的一般經驗值，不是法規或官方統計</b>，不同地點、客群與經營方式差異很大，請當成討論的起點。</p>
+</section>
+
+<section>
+<h2>診斷與建議</h2>
+<ul>
+<li>診斷由規則自動產生，依紅燈、黃燈、提醒、好消息排序，每一條都寫了「為什麼」和「👉 可以先做什麼」。</li>
+<li>常見的判斷：卡在人力（師傅做不完）、師傅閒置偏多、床位空著太多、每節都在賠錢、約滿也到不了兩平、租金或人事太重、正職收入偏低可能留不住人、套票預收款偏高、產品加購還有空間、回本太慢。</li>
+<li>有些建議會附上同一位作者的其他免費工具，例如員工排班試算、雇主人事成本試算、會員點數制度設計、開店選址評估、開店後月度健檢。</li>
+<li>每次都會提醒：宣傳時不要使用「治療、療效」等醫療用語。相關規定請向主管機關查證。</li>
+</ul>
+</section>
+
+<section>
+<h2>🤖 AI 經營顧問診斷</h2>
+<ul>
+<li>在「🩺 健檢診斷」最下面，可以先在「特別想問的」寫下你的情況（例如開在哪裡、客群是誰），再按「✨ 請 AI 診斷」。AI 會把規則算好的數字寫成白話診斷，列出開店前最該調整的 3 件事。</li>
+<li>到 ⚙ 常用設定 →「🤖 AI 設定」選 AI 服務（Gemini、OpenAI、Claude、OpenRouter、Grok、DeepSeek 或自訂端點），貼上你自己的 API 金鑰，按「測試連線」。金鑰只存在這台瀏覽器，按 AI 按鈕時直接傳給你選的服務，不會經過本站。</li>
+<li>沒有金鑰：按「📋 複製提示詞」貼到任何 AI，再把 AI 的回覆按「📥 貼回 AI 回覆」放上來。</li>
+<li>AI 只寫文字，<b>不會改任何數字與燈號</b>；AI 寫的內容可能有錯，請自行判斷。</li>
+</ul>
+</section>
+
+<section>
+<h2>常用設定與備份</h2>
+<ul>
+<li><b>⚙ 常用設定 → 資料</b>：下載備份檔（含目前試算與所有已儲存方案）、從備份檔還原、清除全部資料。</li>
+<li><b>⚙ 常用設定 → 顯示</b>：標準字／大字。</li>
+<li><b>📲 加入主畫面</b>：可以像 App 一樣從手機桌面打開，沒有網路也能用（AI 與跑馬燈公告需要網路）。</li>
+<li><b>↺ 重設為基準</b>：把所有數字還原成基準假設，不會刪掉已儲存的方案。</li>
+</ul>
+</section>
+
+<section>
+<h2>使用警語</h2>
+<ul>
+<li>所有數字（含業態範例）都是可調整的估計起點，不是市場調查或官方統計；範例不代表任何真實店家。</li>
+<li>燈號門檻是自訂的一般經驗值，不是法規或官方統計。</li>
+<li>本工具不是會計、稅務、勞動法規或投資建議；試算結果是估計值，不是正式財務報表，也不能取代會計師。薪資制度（底薪、抽成、承攬）與勞健保負擔請依實際狀況並諮詢專業人士或主管機關。</li>
+<li>按摩、美容、養生類服務的宣傳不要使用醫療療效用語；開業登記、場所與衛生相關規定請向地方主管機關查證。</li>
+<li>診斷由規則自動產生，只是提醒方向；AI 診斷是 AI 產生的文字，可能有錯。</li>
+<li>資料只存在這台裝置的瀏覽器，不會上傳；使用 AI 時，試算數字會直接傳給你選的 AI 服務。</li>
+<li>本工具為非官方工具，與文中提到的各家 AI 服務（Google Gemini、OpenAI、Anthropic Claude、OpenRouter、xAI Grok、DeepSeek 等）無隸屬或合作關係；這些名稱為其所有者的商標。</li>
+</ul>
+</section>
+
+<section id="creator">
+<h2>創作者</h2>
+<div class="mk-creator">
+<style>.mk-creator{line-height:1.75}.mk-creator h3{margin:14px 0 6px;font-size:1.05em}.mk-creator table{width:100%;border-collapse:collapse;font-size:.95em}.mk-creator td,.mk-creator th{text-align:left;padding:5px 6px;border-bottom:1px solid rgba(128,128,128,.3);vertical-align:top}.mk-creator th{white-space:nowrap}.mk-creator ul{margin:4px 0;padding-left:1.4em}.mk-creator .mk-tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.mk-creator .mk-tags span{border:1px solid rgba(128,128,128,.45);border-radius:999px;padding:1px 10px;font-size:.9em}</style>
+<p><b>Mark Tsai（蔡豐全）</b>為深耕創業輔導與數位轉型領域的顧問與講師，長期擔任勞動力發展署創業顧問與多項政府計畫的顧問、業師與評審委員，協助中小企業導入數據分析與 AI 工具、申請政府補助計畫，並具備跨境電商實務與講師培訓的豐富經驗。本工具是其推廣 AI 工具運用於教學與課程情境的作品之一。</p>
+<p>聯絡信箱：<a href="mailto:tsaimark@gmail.com">tsaimark@gmail.com</a></p>
+<h3>專長</h3>
+<div class="mk-tags"><span>銷售數據分析</span><span>AI 工具運用</span><span>政府補助計畫申請</span><span>創業</span><span>跨境電商</span></div>
+<h3>證照</h3>
+<table>
+<thead><tr><th>年度</th><th>證照</th></tr></thead>
+<tbody>
+<tr><td>2013</td><td>青創總會 創業輔導顧問師班</td></tr>
+<tr><td>2014</td><td>青創總會 網路行銷講師培訓班</td></tr>
+<tr><td>2016</td><td>阿里巴巴 P4P 認證講師</td></tr>
+<tr><td>2017</td><td>iCap 訓練規劃與評量職能基準課程</td></tr>
+<tr><td>2023</td><td>iCap 職能導向課程申請認證實作班</td></tr>
+<tr><td>2025</td><td>iPAS AI 應用規劃師－初級</td></tr>
+<tr><td>2025</td><td>新北市社會局 社區數位陪伴員</td></tr>
+</tbody>
+</table>
+<h3>經歷</h3>
+<ul>
+<li>勞動力發展署桃竹苗分署 創業顧問（2017－迄今）</li>
+<li>勞動力發展署（北北基）小型企業人力提升計畫 顧問（2019－迄今）</li>
+<li>勞動力發展署（桃竹苗）小型企業人力提升計畫 顧問（2019－迄今）</li>
+<li>農業部農業科技司「科技農企業雙軸轉型躍升發展」科技計畫 業師（2025－2026）</li>
+<li>勞動力發展署 企業人力資源提升計畫 審查委員（2024）</li>
+<li>勞動力發展署 職前訓練評鑑計畫 委員（2022）</li>
+<li>勞動部桃竹苗分署 桃竹苗區域運籌人力資源整合服務計畫 顧問（2022－2023）</li>
+<li>經濟部中小企業處 SBIR 海選專案 評審委員（2019－2024）</li>
+<li>勞動力發展署 數位學習課程清單審查會議 審查委員（2024－2025）</li>
+<li>輔仁大學創新跨領域學院 課務委員（2024－2025）</li>
+<li>台北市進出口商業同業公會 跨境電商生態村 顧問</li>
+<li>台灣網商協會 顧問</li>
+<li>中華職能開發策進會 顧問（2018－2020）</li>
+<li>新北市汽車美容人員職業工會 顧問（2023－迄今）</li>
+<li>中華網路行銷講師協會 顧問（2022－迄今）</li>
+<li>新北市社企電商基地 輔導顧問（2018－2020）</li>
+<li>阿里巴巴國際站平台 認證講師（2016）</li>
+<li>巨匠電腦 跨境電子商務班 講師（2016－2017）</li>
+</ul>
+</div>
+</section>
+
+<p style="text-align:center;font-size:14px;color:var(--sub);margin-top:18px">手冊訪客數 <img src="https://visitor-badge.laobi.icu/badge?page_id=m255525.wellnessfeasibilitycalculator.manual" alt="訪客次數" height="20" style="vertical-align:middle"></p>
+</main>
+</body>
+</html>

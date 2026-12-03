@@ -1,0 +1,16 @@
+{
+  "name": "養生舒壓館經營評估試算",
+  "short_name": "舒壓館試算",
+  "description": "給按摩、SPA、美容護膚、頭皮養護、養生館、舒壓課程的開店試算：從坪數排床位，算到抽成、淨利、兩平床位使用率與回本月數",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F3EDE4",
+  "theme_color": "#2F5048",
+  "lang": "zh-TW",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
